@@ -23,7 +23,8 @@ Rastreabilidade entre `TRABALHO_FINAL_ORQUESTRACAO.pdf` e este projeto.
   `calcular_indicadores`, `persistir_historico`, `avaliar_alertas`, mais `gerar_manifest`
 - [x] **Persistência** — SQLite em volume nomeado `pipeline_data`, tabelas `candles` e `alerts`
 - [x] **Observabilidade** — UI/API do Prefect em `localhost:4200`; confirmado via
-  `POST /api/flow_runs/filter` mostrando execuções `COMPLETED` e agendadas
+  `POST /api/flow_runs/filter` mostrando execuções `COMPLETED` e agendadas, e via prints reais em
+  `evidencias/prints/` (dashboard com 36 flow runs / 216 task runs, 100% completas)
 
 ## Modo de entrega (seção 6)
 

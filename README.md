@@ -119,13 +119,31 @@ Essa tabela foi validada manualmente linha por linha durante o desenvolvimento (
 - **Por que uma API fake alimentada por dados reais, em vez de consumir uma API pública ao vivo**:
   ver seção 3 — decisão motivada por limite de cota, não por falta de uma API pública existir.
 
-## 7. Vídeo (pitch)
+## 7. Evidências de execução
+
+Prints reais de uma subida limpa (`docker compose up --build`), em [`evidencias/prints/`](evidencias/prints/):
+
+| Arquivo | O que mostra |
+|---|---|
+| `01_docker_compose_ps.png` | os 3 serviços (`fake-b3-api`, `prefect-server`, `pipeline`) no ar e saudáveis |
+| `02_pipeline_execucao_completa.png` | log de uma execução completa do flow (as 6 tasks em sequência) |
+| `03_prefect_ui_flows.png` | UI do Prefect — flow `pipeline-financeiro-b3` registrado, última e próxima execução |
+| `04_prefect_ui_runs.png` | histórico de execuções agendadas automaticamente (`auto-scheduled`), todas `Completed` |
+| `05_prefect_ui_detalhe_run.png` | grafo e logs de uma execução, mostrando as 6 tasks (modularidade) |
+| `06_alertas_gerados.png` | consulta à tabela `alerts` — `golden_cross` e `rsi_sobrecompra` disparados com dados reais da B3 |
+| `07_prefect_ui_dashboard.png` | dashboard do Prefect — 36 flow runs / 216 task runs, 100% completas, 0 falhas |
+
+As evidências de resiliência/idempotência (um print por tipo de falha da tabela da seção 5, mais
+os TCs de idempotência) estão em `pipeline-financeiro-b3-QA/evidencias/` — essa pasta é a cópia
+de testes propositais e não entra neste repositório (ver seção 5).
+
+## 8. Vídeo (pitch)
 
 Link: `<preencher após a gravação>` — roteiro completo em [`PITCH_ROTEIRO.md`](PITCH_ROTEIRO.md).
 Vídeo não listado no YouTube (ou Google Drive com link de visualização aberto) — não requer
 permissão adicional para assistir.
 
-## 8. Estrutura do repositório
+## 9. Estrutura do repositório
 
 ```
 pipeline-financeiro-b3/
@@ -141,5 +159,7 @@ pipeline-financeiro-b3/
     flow.py, Dockerfile, requirements.txt
   scripts/
     converter_mt5_export.py    # normaliza o export bruto do MT5 para o formato usado
+    shot.py, shot_dismiss.py   # print da UI do Prefect via Playwright
+    term2png.py                # renderiza saida de terminal como PNG
   evidencias/                  # prints/logs de apoio à documentação e ao pitch
 ```
