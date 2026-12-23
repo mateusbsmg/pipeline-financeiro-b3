@@ -17,21 +17,12 @@ banda de Bollinger, cruzamento de médias).
 
 Três serviços, todos sobem com um único `docker compose up`:
 
-```
-┌──────────────────┐
-│  prefect-server  │  <- UI/API de orquestração (porta 4200)
-│ (imagem oficial) │
-└──────────────────┘
-          ▲ registra execuções
-
-┌─────────────────────────┐
-│        pipeline         │──GET──▶  ┌───────────────────────┐
-│ (flow Prefect, 5 tasks, │ HTTP     │      fake-b3-api      │
-│     serve contínuo)     │◀───────  │ (FastAPI, porta 8000) │
-└─────────────────────────┘          └───────────────────────┘
-             │ SQLite (upsert)                   │ histórico real
-             ▼                                   ▼ (CSV, MetaTrader)
-     volume `pipeline_data`              volume de dados da imagem
+```mermaid
+flowchart TD
+    P["pipeline<br/>flow Prefect, 5 tasks, serve contínuo"] -->|"registra execuções"| PS["prefect-server<br/>imagem oficial - UI/API :4200"]
+    P -->|"GET /quote/{ticker} (HTTP)"| API["fake-b3-api<br/>FastAPI :8000"]
+    API -->|"histórico real<br/>(CSV, MetaTrader)"| IMGVOL["volume de dados da imagem"]
+    P -->|"upsert (ticker, timestamp)"| DBVOL["volume pipeline_data<br/>SQLite"]
 ```
 
 - **`fake-b3-api`** — serve histórico intraday real de 3 ativos da B3 (PETR4, VALE3, ITUB4),
