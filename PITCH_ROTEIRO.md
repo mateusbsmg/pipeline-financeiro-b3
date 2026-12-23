@@ -48,11 +48,7 @@ partir dos pontos abaixo — não precisa decorar frase por frase.
 4. Mostrar um alerta sendo gerado (consultar a tabela `alerts` via
    `docker compose exec pipeline python -c "..."`, como no README).
 
-## Fim (~1 min) — recapitulação
+## Fim (~30s) — fechamento
 
-- Recapitular os 6 requisitos mínimos atendidos: **agendamento** (flow.serve com intervalo),
-  **resiliência** (retry + fault injection testados), **idempotência** (upsert comprovado),
-  **modularidade** (5 tasks independentes), **persistência** (SQLite em volume), **observabilidade**
-  (UI do Prefect).
 - "O código completo, a documentação e este vídeo estão no repositório [link do GitHub]."
 - Encerrar.

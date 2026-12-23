@@ -139,9 +139,8 @@ de testes propositais e não entra neste repositório (ver seção 5).
 
 ## 8. Vídeo (pitch)
 
-Link: `<preencher após a gravação>` — roteiro completo em [`PITCH_ROTEIRO.md`](PITCH_ROTEIRO.md).
-Vídeo não listado no YouTube (ou Google Drive com link de visualização aberto) — não requer
-permissão adicional para assistir.
+Link: **https://youtu.be/Bk-NhbEmHPI** — roteiro completo em [`PITCH_ROTEIRO.md`](PITCH_ROTEIRO.md).
+Vídeo não listado no YouTube — não requer permissão adicional para assistir.
 
 ## 9. Estrutura do repositório
 
